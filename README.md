@@ -1,6 +1,3 @@
-# Personal-Project-C-ML-model-for-predicting-bridge-detereoration-introduction-policy
-Data-driven bridge deck deterioration prediction using US NBI big data (1995–2025) &amp; LightGBM. Achieves ~95% recall of critical sub-4 bridges while cutting inspection volume by 15.8% vs. rating-only baselines, paired with a hybrid inspection policy &amp; data platform design.
-
 # Data-Driven-Bridge-Deck-Deterioration-Prediction-and-RBI-Platform
 A machine learning pipeline using 30 years of US NBI big data (1995–2025) and LightGBM to predict 10-year bridge deck deterioration, capturing ~95% of critical sub-4 bridges while reducing field inspections by 15.8% vs. rating-only baselines, paired with a hybrid inspection policy & data platform design.  
 米国NBIビッグデータ（1995〜2025年）とLightGBMを用いた10年後橋梁床版劣化予測モデル。危険橋梁（判定4以下）の約95%を捕捉しつつ不要点検を直近判定比15.8%削減し、急速劣化の統計検証と簡易点検併用型データ基盤を設計。
