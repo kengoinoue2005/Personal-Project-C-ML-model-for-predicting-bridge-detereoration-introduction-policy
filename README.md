@@ -19,7 +19,7 @@ A data-driven bridge maintenance modeling and Risk-Based Inspection (RBI) platfo
 ### 2. Modeling Strategy & Constrained Optimization
 
 #### Multi-Class Probabilistic LightGBM
-Instead of binary classification, LightGBM predicts a 6-class probability distribution over 10-year rating drops $\Delta y \in \{0, 1, 2, 3, 4, \ge 5\}$. The critical risk score $P(\text{Condition}_{2025} \le 4)$ is derived by summing probabilities where $\text{Condition}_{2015} - \Delta y \le 4$, capturing non-linear interactions between environmental stressors, structural specifications, and traffic loading.
+Instead of binary classification, LightGBM predicts a 6-class probability distribution over 10-year rating drops $\Delta y \in \{0, 1, 2, 3, 4, \ge 5\}$. 
 
 #### Optuna Constrained Bayesian Optimization
 Hyperparameters were tuned via Optuna to minimize total inspection volume subject to maintaining $\ge 95\%$ Recall on critical sub-4 bridges on the validation set. Loss weighting combined inverse-frequency power scaling (`class_weight_power = 0.367`) with a danger-zone penalty multiplier (`danger_boost_factor = 7.23`, `learning_rate = 0.026`, `num_leaves = 41`, `max_depth = 10`, `min_child_samples = 19`).
