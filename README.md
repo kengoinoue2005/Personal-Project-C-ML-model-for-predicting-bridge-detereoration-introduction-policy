@@ -56,13 +56,13 @@ Hyperparameters were tuned via Optuna to minimize total inspection volume subjec
 * **25説明変数の設計**: 基準年（2015年）時点で観測可能な情報から、連続20変数・カテゴリカル5変数を構築しました。
   * *過去の点検履歴・動的指標（3変数）*: `DECK_COND_2015`（2015年判定）、`DYNAMIC_STAGNATION_YEARS`（同一判定の連続滞留年数）、`DYNAMIC_DEGRADATION_RATE`（過去20年間の年平均低下速度）。
   * *気象・地理ストレス（9変数）*: `FREEZE_THAW_CYCLES`（累積凍結融解回数）、`DAYS_BELOW_0C`、`MIN_TEMP`、`AVG_TEMP`、`TIME_OF_WETNESS`、`TOTAL_PRECIP`、`AVG_RELATIVE_HUMIDITY`、`LAT_DECIMAL`、`LONG_DECIMAL`。
-  * *交通・物理負荷（4変数）*: `ADT_029`、`PERCENT_ADT_TRUCK_109`、`CUMULATIVE_TRUCK_LOAD`（$\text{ADT} \times \text{大型車率} \times \text{築年数}$）、`DESIGN_LOAD_031`（設計活荷重）。
+  * *交通・物理負荷（4変数）*: `ADT_029`、`PERCENT_ADT_TRUCK_109`、`CUMULATIVE_TRUCK_LOAD`($\text{ADT} \times \text{Truck Share} \times \text{Age}$)、`DESIGN_LOAD_031`（設計活荷重）。
   * *構造・防食属性（9変数）*: `BASE_AGE`（築年数）、`STRUCTURE_LEN_MT_049`、`MAX_SPAN_LEN_MT_048`、`SPAN_TO_WIDTH_RATIO`、`ROADWAY_WIDTH_MT_051`、`STRUCTURE_KIND_043A`、`STRUCTURE_TYPE_043B`、`DECK_STRUCTURE_TYPE_107`、`DECK_PROTECTION_108C`（床版防食対策有無）。
 
 ### 2. モデリング手法と最適化アルゴリズム
 
 #### 多クラス確率予測型 LightGBM
-単なる二値分類ではなく、2015年から2025年にかけての判定低下幅 $\Delta y \in \{0, 1, 2, 3, 4, \ge 5\}$ の6クラス確率分布を LightGBMで推定し、$\text{Condition}_{2015} - \Delta y \le 4$ となる確率和を「10年後に危険域（判定4以下）へ到達するリスク確率」として算出しました。
+単なる二値分類ではなく、2015年から2025年にかけての判定低下幅 $\Delta y \in \{0, 1, 2, 3, 4, \ge 5\}$ の6クラス確率分布を LightGBMで推定し、直近の判定の情報と組み合わせて「10年後に危険域（判定4以下）へ到達するリスク確率」として算出しました。
 
 #### Optunaによる制約付きベイズ最適化
 検証データ上で「判定4以下となる危険橋梁の捕捉率（Recall）95%以上」を制約条件とし、点検フラグを立てる全体数を最小化するハイパーパラメータを探索しました。クラス頻度の逆数重み（`class_weight_power = 0.367`）に危険域ペナルティ倍率（`danger_boost_factor = 7.23`）を組み合わせることで、見逃し抑制と点検効率化を両立しています（`learning_rate = 0.026`, `num_leaves = 41`, `max_depth = 10`, `min_child_samples = 19`）。
